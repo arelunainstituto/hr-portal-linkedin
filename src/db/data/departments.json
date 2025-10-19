@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "name": "Apoio Clínico",
+    "managerId": null
+  },
+  {
+    "id": 2,
+    "name": "Comercial",
+    "managerId": null
+  },
+  {
+    "id": 3,
+    "name": "Diretoria",
+    "managerId": null
+  },
+  {
+    "id": 4,
+    "name": "Facilities",
+    "managerId": null
+  },
+  {
+    "id": 5,
+    "name": "Financeiro",
+    "managerId": null
+  },
+  {
+    "id": 6,
+    "name": "Laboratório",
+    "managerId": null
+  },
+  {
+    "id": 7,
+    "name": "Marketing",
+    "managerId": null
+  },
+  {
+    "id": 8,
+    "name": "Receção",
+    "managerId": null
+  },
+  {
+    "id": 9,
+    "name": "Recursos Humanos",
+    "managerId": null
+  },
+  {
+    "id": 10,
+    "name": "TI",
+    "managerId": null
+  }
+]

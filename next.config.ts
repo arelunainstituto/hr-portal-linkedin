@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  turbopack: {
+    // Força o root do Turbopack para esta pasta, evitando warnings de lockfiles externos
+    root: __dirname,
+  },
 };
 
 export default nextConfig;

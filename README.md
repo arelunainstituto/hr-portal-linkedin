@@ -1,22 +1,32 @@
-# Portal de RH (SaaS)
+# API de RH (Node + Express, TypeScript)
 
-Projeto inicial de um SaaS de Recursos Humanos dentro desta pasta, para manter separado de projetos anteriores.
+Backend da plataforma de RH, sem frontend neste projeto. Futuramente podemos conectar um frontend separado (React/Vite, etc.).
 
 ## Stack
-- Next.js (App Router) + TypeScript
-- Tailwind CSS
-- ESLint
-- (Opcional) Autenticação: Supabase / Clerk / NextAuth
-- (Opcional) Banco de dados: Postgres + Prisma
+- Node.js + Express
+- TypeScript
+- ESLint (Flat config simples)
+- Dotenv
+- Zod (validações)
 
 ## Estrutura
 ```
-src/app/
-  ├─ page.tsx            # Home com navegação inicial
-  ├─ layout.tsx          # Layout base
-  ├─ login/page.tsx      # Placeholder de login
-  ├─ dashboard/page.tsx  # Página inicial do dashboard
-  └─ funcionarios/page.tsx # Gestão de colaboradores (placeholder)
+src/
+  └─ server.ts         # Servidor Express com rotas base
+```
+
+## Endpoints iniciais
+- `GET /health` → status da API
+- `GET /api/funcionarios` → lista placeholder de colaboradores
+
+## Ambiente
+Crie um arquivo `.env` baseado em `.env.example`.
+
+Exemplo:
+```
+PORT=4000
+NODE_ENV=development
+DATABASE_URL="postgresql://user:password@localhost:5432/hr_portal?schema=public"
 ```
 
 ## Executar em desenvolvimento
@@ -24,21 +34,17 @@ src/app/
 npm install
 npm run dev
 ```
-Abra http://localhost:3000 no navegador.
+A API ficará disponível em `http://localhost:4000`. Teste `http://localhost:4000/health`.
 
-## Variáveis de ambiente
-Crie um arquivo `.env` baseado em `.env.example`.
-
-- `AUTH_PROVIDER`: supabase | clerk | nextauth
-- `SUPABASE_URL`, `SUPABASE_ANON_KEY`: caso use Supabase
-- `DATABASE_URL`: caso use Prisma com Postgres
+## Build e produção
+```bash
+npm run build
+npm start
+```
 
 ## Próximos passos
-- Definir provedor de autenticação
-- Implementar modelo de multi-tenant (empresas/organizações)
-- Configurar base de dados e migrations
-- Páginas: Funcionários, Vagas, Processos (folha/férias/avaliações), Documentos
-- Billing e assinaturas
-
-## Deploy
-Inicialmente desenvolvimento local. Futuro: Vercel (Web) + Base de dados gerenciada (Supabase/Neon/Railway).
+- Definir modelo de dados e persistência (Postgres + Prisma, por exemplo)
+- Implementar autenticação (JWT/OAuth) e multi-tenant (organizações)
+- Modularizar rotas (ex.: `src/routes/funcionarios.ts`)
+- Documentar API (OpenAPI/Swagger)
+- Observabilidade: logs, métricas e tracing

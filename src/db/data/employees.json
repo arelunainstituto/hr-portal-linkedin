@@ -1,0 +1,362 @@
+[
+  {
+    "id": 1,
+    "name": "Adminstrador Areluna",
+    "email": "admin@institutoareluna.pt",
+    "hireDate": "2025-03-19",
+    "deptId": null,
+    "positionId": null
+  },
+  {
+    "id": 2,
+    "name": "Ana Claudia Moraes",
+    "email": "ana.moraes@institutoareluna.pt",
+    "hireDate": "2024-10-28",
+    "deptId": 1,
+    "positionId": 6
+  },
+  {
+    "id": 3,
+    "name": "Analyce da Silva",
+    "email": "analyce.silva@institutoareluna.pt",
+    "hireDate": "2024-10-28",
+    "deptId": 1,
+    "positionId": 6
+  },
+  {
+    "id": 4,
+    "name": "Awais Bashir",
+    "email": "awais.bashir@institutoareluna.pt",
+    "hireDate": "2025-07-15",
+    "deptId": 6,
+    "positionId": 19
+  },
+  {
+    "id": 5,
+    "name": "Caroline Gomez",
+    "email": "caroline.gomez@institutoareluna.pt",
+    "hireDate": "2025-06-26",
+    "deptId": 5,
+    "positionId": 7
+  },
+  {
+    "id": 6,
+    "name": "Cleiton Uchoa Prata",
+    "email": "cleiton.prata@institutoareluna.pt",
+    "hireDate": "2025-08-18",
+    "deptId": 6,
+    "positionId": 10
+  },
+  {
+    "id": 7,
+    "name": "Contas a Receber",
+    "email": "contasareceber@institutoareluna.pt",
+    "hireDate": "2024-10-28",
+    "deptId": 5,
+    "positionId": 8
+  },
+  {
+    "id": 8,
+    "name": "Danielly Motta",
+    "email": "danielly.motta@institutoareluna.pt",
+    "hireDate": "2024-11-25",
+    "deptId": 3,
+    "positionId": 21
+  },
+  {
+    "id": 9,
+    "name": "Dr. Leonardo",
+    "email": "drsaraiva@institutoareluna.pt",
+    "hireDate": "2024-10-01",
+    "deptId": 3,
+    "positionId": 9
+  },
+  {
+    "id": 10,
+    "name": "Dra. Arethuza",
+    "email": "draarethuza@institutoareluna.pt",
+    "hireDate": "2024-10-28",
+    "deptId": 3,
+    "positionId": 13
+  },
+  {
+    "id": 11,
+    "name": "Eduardo Souza",
+    "email": "eduardo.souza@institutoareluna.pt",
+    "hireDate": "2024-10-30",
+    "deptId": 10,
+    "positionId": 1
+  },
+  {
+    "id": 12,
+    "name": "Eliane Almeida",
+    "email": "eliane.almeida@institutoareluna.pt",
+    "hireDate": "2025-05-20",
+    "deptId": 1,
+    "positionId": 14
+  },
+  {
+    "id": 13,
+    "name": "Erickson Mendes do Carmo",
+    "email": "erickson.carmo@pinklegion.com",
+    "hireDate": "2025-09-15",
+    "deptId": null,
+    "positionId": null
+  },
+  {
+    "id": 14,
+    "name": "Federica Laporta",
+    "email": "federica.laporta@institutoareluna.pt",
+    "hireDate": "2025-08-25",
+    "deptId": 1,
+    "positionId": 6
+  },
+  {
+    "id": 15,
+    "name": "Felipe Valentin",
+    "email": "felipe.valentin@institutoareluna.pt",
+    "hireDate": "2025-06-16",
+    "deptId": 2,
+    "positionId": 15
+  },
+  {
+    "id": 16,
+    "name": "Gabrielle Fernandez",
+    "email": "gabrielle.fernandez@institutoareluna.pt",
+    "hireDate": "2024-10-28",
+    "deptId": 1,
+    "positionId": 6
+  },
+  {
+    "id": 17,
+    "name": "Geral",
+    "email": "geral@papagaiofotogenico.com",
+    "hireDate": "2025-09-18",
+    "deptId": null,
+    "positionId": null
+  },
+  {
+    "id": 18,
+    "name": "Geral",
+    "email": "geral@nuvensautoctones.com",
+    "hireDate": "2025-09-22",
+    "deptId": null,
+    "positionId": null
+  },
+  {
+    "id": 19,
+    "name": "Gisele Prudêncio",
+    "email": "gisele.prudencio@institutoareluna.pt",
+    "hireDate": "2024-11-27",
+    "deptId": 9,
+    "positionId": 12
+  },
+  {
+    "id": 20,
+    "name": "Graziele Bassi",
+    "email": "graziele.bassi@institutoareluna.pt",
+    "hireDate": "2025-05-12",
+    "deptId": 8,
+    "positionId": 20
+  },
+  {
+    "id": 21,
+    "name": "Helda Natal",
+    "email": "helda.natal@institutoareluna.pt",
+    "hireDate": "2025-08-18",
+    "deptId": 6,
+    "positionId": 18
+  },
+  {
+    "id": 22,
+    "name": "Ian Thives",
+    "email": "ian.thives@institutoareluna.pt",
+    "hireDate": "2024-10-28",
+    "deptId": 4,
+    "positionId": 3
+  },
+  {
+    "id": 23,
+    "name": "João Francisco",
+    "email": "joao.francisco@institutoareluna.pt",
+    "hireDate": "2025-07-23",
+    "deptId": null,
+    "positionId": null
+  },
+  {
+    "id": 24,
+    "name": "Júlia Cavazini",
+    "email": "julia.cavazini@institutoareluna.pt",
+    "hireDate": "2025-07-08",
+    "deptId": 1,
+    "positionId": 6
+  },
+  {
+    "id": 25,
+    "name": "Julia Nara",
+    "email": "julia.nara@institutoareluna.pt",
+    "hireDate": "2025-08-18",
+    "deptId": 1,
+    "positionId": 6
+  },
+  {
+    "id": 26,
+    "name": "Juliana Brito",
+    "email": "juliana.brito@institutoareluna.pt",
+    "hireDate": "2025-05-21",
+    "deptId": 6,
+    "positionId": 4
+  },
+  {
+    "id": 27,
+    "name": "Kenya Lampert",
+    "email": "kenya.lampert@institutoareluna.pt",
+    "hireDate": "2024-10-28",
+    "deptId": 5,
+    "positionId": 12
+  },
+  {
+    "id": 28,
+    "name": "Letícia Bastos",
+    "email": "leticia.bastos@institutoareluna.pt",
+    "hireDate": "2025-07-15",
+    "deptId": 8,
+    "positionId": 20
+  },
+  {
+    "id": 29,
+    "name": "Liana Hoeller",
+    "email": "liana.hoeller@institutoareluna.pt",
+    "hireDate": "2025-02-17",
+    "deptId": 8,
+    "positionId": 20
+  },
+  {
+    "id": 30,
+    "name": "Lucilene Xavier",
+    "email": "lucilene.xavier@institutoareluna.pt",
+    "hireDate": "2024-10-28",
+    "deptId": 1,
+    "positionId": 17
+  },
+  {
+    "id": 31,
+    "name": "Maria Júlia Ferreira",
+    "email": "maria.ferreira@institutoareluna.pt",
+    "hireDate": "2024-10-28",
+    "deptId": 1,
+    "positionId": 6
+  },
+  {
+    "id": 32,
+    "name": "Nelson Silva",
+    "email": "nelson.silva@institutoareluna.pt",
+    "hireDate": "2025-03-20",
+    "deptId": 3,
+    "positionId": 11
+  },
+  {
+    "id": 33,
+    "name": "Nicaela Cabral",
+    "email": "nicaela.cabral@institutoareluna.pt",
+    "hireDate": "2024-10-28",
+    "deptId": 2,
+    "positionId": 16
+  },
+  {
+    "id": 34,
+    "name": "Pedro Silva",
+    "email": "pedro.silva@pinklegion.com",
+    "hireDate": "2025-09-15",
+    "deptId": null,
+    "positionId": null
+  },
+  {
+    "id": 35,
+    "name": "Pinklegion",
+    "email": "geral@pinklegion.com",
+    "hireDate": "2025-09-16",
+    "deptId": null,
+    "positionId": null
+  },
+  {
+    "id": 36,
+    "name": "Raphael Santana",
+    "email": "raphael.santana@institutoareluna.pt",
+    "hireDate": "2025-04-16",
+    "deptId": 6,
+    "positionId": 19
+  },
+  {
+    "id": 37,
+    "name": "Rebeca Ribeiro Alves",
+    "email": "rebeca.alves@institutoareluna.pt",
+    "hireDate": "2025-04-01",
+    "deptId": 2,
+    "positionId": 16
+  },
+  {
+    "id": 38,
+    "name": "Roberta Justino",
+    "email": "roberta.justino@institutoareluna.pt",
+    "hireDate": "2025-05-19",
+    "deptId": 2,
+    "positionId": 5
+  },
+  {
+    "id": 39,
+    "name": "Sofia Falcato",
+    "email": "sofia.falcato@institutoareluna.pt",
+    "hireDate": "2024-10-28",
+    "deptId": 2,
+    "positionId": 16
+  },
+  {
+    "id": 40,
+    "name": "Suzan Silva",
+    "email": "suzan.silva@institutoareluna.pt",
+    "hireDate": "2024-10-28",
+    "deptId": 7,
+    "positionId": 12
+  },
+  {
+    "id": 41,
+    "name": "Tais Valeria Souza",
+    "email": "tais.souza@institutoareluna.pt",
+    "hireDate": "2025-07-02",
+    "deptId": 1,
+    "positionId": 6
+  },
+  {
+    "id": 42,
+    "name": "Talita Alves",
+    "email": "talita.alves@institutoareluna.pt",
+    "hireDate": "2025-04-21",
+    "deptId": 8,
+    "positionId": 16
+  },
+  {
+    "id": 43,
+    "name": "Vinicius Novato",
+    "email": "vinicius.novato@institutoareluna.pt",
+    "hireDate": "2025-07-21",
+    "deptId": 10,
+    "positionId": 2
+  },
+  {
+    "id": 44,
+    "name": "Wellen Novato",
+    "email": "wellen.novato@institutoareluna.pt",
+    "hireDate": "2025-07-07",
+    "deptId": 2,
+    "positionId": 16
+  },
+  {
+    "id": 45,
+    "name": "Zaira Barros",
+    "email": "zaira.barros@institutoareluna.pt",
+    "hireDate": "2024-10-28",
+    "deptId": 8,
+    "positionId": 20
+  }
+]

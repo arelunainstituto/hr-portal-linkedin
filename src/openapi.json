@@ -1,0 +1,311 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "HR Portal API (Local, In-Memory)",
+    "version": "0.1.0",
+    "description": "API local para gerenciamento de RH (Funcionários, Departamentos, Posições, Presenças e Ausências) com storage em memória."
+  },
+  "servers": [
+    { "url": "http://localhost:4000", "description": "Servidor local" }
+  ],
+  "tags": [
+    { "name": "Employees", "description": "Cadastro e gestão de funcionários" },
+    { "name": "Departments", "description": "Departamentos" },
+    { "name": "Positions", "description": "Posições/Cargos" },
+    { "name": "Attendance", "description": "Presenças (check-in/check-out)" },
+    { "name": "Leaves", "description": "Férias/Ausências (aprovação/rejeição)" }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health check",
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      }
+    },
+
+    "/api/employees": {
+      "get": {
+        "tags": ["Employees"],
+        "summary": "Listar funcionários",
+        "parameters": [
+          { "name": "deptId", "in": "query", "schema": { "type": "integer" } },
+          { "name": "positionId", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de funcionários",
+            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Employee" } } } }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Employees"],
+        "summary": "Criar funcionário",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/EmployeeCreate" } } }
+        },
+        "responses": {
+          "201": { "description": "Criado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Employee" } } } },
+          "400": { "description": "Dados inválidos" }
+        }
+      }
+    },
+    "/api/employees/{id}": {
+      "get": {
+        "tags": ["Employees"],
+        "summary": "Obter funcionário",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Employee" } } } }, "404": { "description": "Não encontrado" } }
+      },
+      "put": {
+        "tags": ["Employees"],
+        "summary": "Atualizar funcionário",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/EmployeeUpdate" } } } },
+        "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Employee" } } } }, "404": { "description": "Não encontrado" } }
+      },
+      "delete": {
+        "tags": ["Employees"],
+        "summary": "Excluir funcionário",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "204": { "description": "Sem conteúdo" }, "404": { "description": "Não encontrado" } }
+      }
+    },
+
+    "/api/departments": {
+      "get": { "tags": ["Departments"], "summary": "Listar departamentos", "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Department" } } } } } } },
+      "post": { "tags": ["Departments"], "summary": "Criar departamento", "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/DepartmentCreate" } } } }, "responses": { "201": { "description": "Criado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Department" } } } } } }
+    },
+    "/api/departments/{id}": {
+      "get": { "tags": ["Departments"], "summary": "Obter departamento", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Department" } } } }, "404": { "description": "Não encontrado" } } },
+      "put": { "tags": ["Departments"], "summary": "Atualizar departamento", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/DepartmentUpdate" } } } }, "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Department" } } } }, "404": { "description": "Não encontrado" } } },
+      "delete": { "tags": ["Departments"], "summary": "Excluir departamento", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "204": { "description": "Sem conteúdo" }, "409": { "description": "Referenciado ou inexistente" } } }
+    },
+
+    "/api/positions": {
+      "get": { "tags": ["Positions"], "summary": "Listar posições", "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Position" } } } } } } },
+      "post": { "tags": ["Positions"], "summary": "Criar posição", "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PositionCreate" } } } }, "responses": { "201": { "description": "Criado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Position" } } } } } }
+    },
+    "/api/positions/{id}": {
+      "get": { "tags": ["Positions"], "summary": "Obter posição", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Position" } } } }, "404": { "description": "Não encontrado" } } },
+      "put": { "tags": ["Positions"], "summary": "Atualizar posição", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PositionUpdate" } } } }, "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Position" } } } }, "404": { "description": "Não encontrado" } } },
+      "delete": { "tags": ["Positions"], "summary": "Excluir posição", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "204": { "description": "Sem conteúdo" }, "404": { "description": "Não encontrado" } } }
+    },
+
+    "/api/attendance": {
+      "get": {
+        "tags": ["Attendance"],
+        "summary": "Listar presenças",
+        "parameters": [
+          { "name": "employeeId", "in": "query", "schema": { "type": "integer" } },
+          { "name": "date", "in": "query", "schema": { "type": "string", "format": "date" } },
+          { "name": "fromDate", "in": "query", "schema": { "type": "string", "format": "date" } },
+          { "name": "toDate", "in": "query", "schema": { "type": "string", "format": "date" } }
+        ],
+        "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Attendance" } } } } } }
+      },
+      "post": {
+        "tags": ["Attendance"],
+        "summary": "Criar registro de presença",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AttendanceCreate" } } } },
+        "responses": { "201": { "description": "Criado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Attendance" } } } } }
+      }
+    },
+    "/api/attendance/{id}": {
+      "get": { "tags": ["Attendance"], "summary": "Obter presença", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Attendance" } } } }, "404": { "description": "Não encontrado" } } },
+      "put": { "tags": ["Attendance"], "summary": "Atualizar presença", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AttendanceUpdate" } } } }, "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Attendance" } } } }, "404": { "description": "Não encontrado" } } },
+      "delete": { "tags": ["Attendance"], "summary": "Excluir presença", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "204": { "description": "Sem conteúdo" }, "404": { "description": "Não encontrado" } } }
+    },
+    "/api/attendance/checkin": {
+      "post": {
+        "tags": ["Attendance"],
+        "summary": "Check-in",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AttendanceCheckIn" } } } },
+        "responses": { "201": { "description": "Criado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Attendance" } } } }, "409": { "description": "Já existe registro para a data" } }
+      }
+    },
+    "/api/attendance/checkout": {
+      "post": {
+        "tags": ["Attendance"],
+        "summary": "Check-out",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AttendanceCheckOut" } } } },
+        "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Attendance" } } } }, "404": { "description": "Registro não encontrado" } }
+      }
+    },
+
+    "/api/leaves": {
+      "get": {
+        "tags": ["Leaves"],
+        "summary": "Listar ausências",
+        "parameters": [
+          { "name": "employeeId", "in": "query", "schema": { "type": "integer" } },
+          { "name": "status", "in": "query", "schema": { "type": "string", "enum": ["pending", "approved", "rejected"] } },
+          { "name": "type", "in": "query", "schema": { "type": "string", "enum": ["vacation", "sick", "unpaid", "other"] } },
+          { "name": "fromDate", "in": "query", "schema": { "type": "string", "format": "date" } },
+          { "name": "toDate", "in": "query", "schema": { "type": "string", "format": "date" } }
+        ],
+        "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Leave" } } } } } }
+      },
+      "post": {
+        "tags": ["Leaves"],
+        "summary": "Criar ausência",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/LeaveCreate" } } } },
+        "responses": { "201": { "description": "Criado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Leave" } } } } }
+      }
+    },
+    "/api/leaves/{id}": {
+      "get": { "tags": ["Leaves"], "summary": "Obter ausência", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Leave" } } } }, "404": { "description": "Não encontrado" } } },
+      "put": { "tags": ["Leaves"], "summary": "Atualizar ausência", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/LeaveUpdate" } } } }, "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Leave" } } } }, "404": { "description": "Não encontrado" } } },
+      "delete": { "tags": ["Leaves"], "summary": "Excluir ausência", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "204": { "description": "Sem conteúdo" }, "404": { "description": "Não encontrado" } } }
+    },
+    "/api/leaves/{id}/approve": {
+      "post": { "tags": ["Leaves"], "summary": "Aprovar ausência", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Leave" } } } }, "404": { "description": "Não encontrado" } } }
+    },
+    "/api/leaves/{id}/reject": {
+      "post": { "tags": ["Leaves"], "summary": "Rejeitar ausência", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Leave" } } } }, "404": { "description": "Não encontrado" } } }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Employee": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "firstName": { "type": "string" },
+          "lastName": { "type": "string" },
+          "email": { "type": "string", "format": "email" },
+          "deptId": { "type": "integer", "nullable": true },
+          "positionId": { "type": "integer", "nullable": true },
+          "hireDate": { "type": "string", "format": "date" },
+          "salary": { "type": "number" },
+          "active": { "type": "boolean" }
+        },
+        "required": ["id", "firstName", "lastName", "email", "hireDate", "salary", "active"]
+      },
+      "EmployeeCreate": {
+        "type": "object",
+        "properties": {
+          "firstName": { "type": "string" },
+          "lastName": { "type": "string" },
+          "email": { "type": "string", "format": "email" },
+          "deptId": { "type": "integer", "nullable": true },
+          "positionId": { "type": "integer", "nullable": true },
+          "hireDate": { "type": "string", "format": "date" },
+          "salary": { "type": "number" },
+          "active": { "type": "boolean" }
+        },
+        "required": ["firstName", "lastName", "email", "hireDate", "salary", "active"]
+      },
+      "EmployeeUpdate": { "type": "object", "properties": { "$ref": "#/components/schemas/EmployeeCreate/properties" } },
+
+      "Department": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string" },
+          "managerId": { "type": "integer", "nullable": true }
+        },
+        "required": ["id", "name"]
+      },
+      "DepartmentCreate": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "managerId": { "type": "integer", "nullable": true }
+        },
+        "required": ["name"]
+      },
+      "DepartmentUpdate": { "type": "object", "properties": { "$ref": "#/components/schemas/DepartmentCreate/properties" } },
+
+      "Position": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "title": { "type": "string" },
+          "level": { "type": "string" }
+        },
+        "required": ["id", "title", "level"]
+      },
+      "PositionCreate": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "level": { "type": "string" }
+        },
+        "required": ["title", "level"]
+      },
+      "PositionUpdate": { "type": "object", "properties": { "$ref": "#/components/schemas/PositionCreate/properties" } },
+
+      "Attendance": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "employeeId": { "type": "integer" },
+          "date": { "type": "string", "format": "date" },
+          "checkIn": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+          "checkOut": { "type": "string", "nullable": true, "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" }
+        },
+        "required": ["id", "employeeId", "date", "checkIn"]
+      },
+      "AttendanceCreate": {
+        "type": "object",
+        "properties": {
+          "employeeId": { "type": "integer" },
+          "date": { "type": "string", "format": "date" },
+          "checkIn": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+          "checkOut": { "type": "string", "nullable": true, "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" }
+        },
+        "required": ["employeeId", "date", "checkIn"]
+      },
+      "AttendanceUpdate": { "type": "object", "properties": { "$ref": "#/components/schemas/AttendanceCreate/properties" } },
+      "AttendanceCheckIn": {
+        "type": "object",
+        "properties": {
+          "employeeId": { "type": "integer" },
+          "date": { "type": "string", "format": "date" },
+          "checkIn": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" }
+        },
+        "required": ["employeeId"]
+      },
+      "AttendanceCheckOut": {
+        "type": "object",
+        "properties": {
+          "employeeId": { "type": "integer" },
+          "date": { "type": "string", "format": "date" },
+          "checkOut": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" }
+        },
+        "required": ["employeeId"]
+      },
+
+      "Leave": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "employeeId": { "type": "integer" },
+          "type": { "type": "string", "enum": ["vacation", "sick", "unpaid", "other"] },
+          "startDate": { "type": "string", "format": "date" },
+          "endDate": { "type": "string", "format": "date" },
+          "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+          "reason": { "type": "string", "nullable": true }
+        },
+        "required": ["id", "employeeId", "type", "startDate", "endDate", "status"]
+      },
+      "LeaveCreate": {
+        "type": "object",
+        "properties": {
+          "employeeId": { "type": "integer" },
+          "type": { "type": "string", "enum": ["vacation", "sick", "unpaid", "other"] },
+          "startDate": { "type": "string", "format": "date" },
+          "endDate": { "type": "string", "format": "date" },
+          "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+          "reason": { "type": "string", "nullable": true }
+        },
+        "required": ["employeeId", "type", "startDate", "endDate"]
+      },
+      "LeaveUpdate": { "type": "object", "properties": { "$ref": "#/components/schemas/LeaveCreate/properties" } }
+    }
+  }
+}

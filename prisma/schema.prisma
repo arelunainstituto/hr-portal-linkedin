@@ -1,0 +1,495 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Modelo de Departamento
+model Department {
+  id        Int        @id @default(autoincrement())
+  name      String     @unique @db.VarChar(100)
+  managerId Int?
+  manager   Employee?  @relation("DepartmentManager", fields: [managerId], references: [id], onDelete: SetNull)
+  employees Employee[] @relation("DepartmentEmployees")
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@map("departments")
+}
+
+// Modelo de Posição/Cargo
+model Position {
+  id          Int        @id @default(autoincrement())
+  title       String     @db.VarChar(100)
+  description String?    @db.VarChar(200)
+  employees   Employee[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@map("positions")
+}
+
+// Modelo de Funcionário
+model Employee {
+  id         Int          @id @default(autoincrement())
+  name       String       @db.VarChar(100)
+  email      String       @unique @db.VarChar(255)
+  hireDate   DateTime     @db.Date
+  deptId     Int?
+  positionId Int?
+  salary     Decimal?     @db.Decimal(10, 2)
+  department Department?  @relation("DepartmentEmployees", fields: [deptId], references: [id], onDelete: SetNull)
+  position   Position?    @relation(fields: [positionId], references: [id], onDelete: SetNull)
+  attendances Attendance[]
+  leaves      Leave[]
+  managedDepartments Department[] @relation("DepartmentManager")
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([email])
+  @@index([deptId])
+  @@index([positionId])
+  @@map("employees")
+}
+
+// Modelo de Presença/Ponto
+model Attendance {
+  id         Int      @id @default(autoincrement())
+  employeeId Int
+  date       DateTime @db.Date
+  checkIn    String?  @db.VarChar(5) // HH:mm format
+  checkOut   String?  @db.VarChar(5) // HH:mm format
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([employeeId, date])
+  @@index([employeeId])
+  @@index([date])
+  @@map("attendances")
+}
+
+// Modelo de Férias/Ausências
+model Leave {
+  id         Int        @id @default(autoincrement())
+  employeeId Int
+  type       LeaveType  @default(VACATION)
+  startDate  DateTime   @db.Date
+  endDate    DateTime   @db.Date
+  status     LeaveStatus @default(PENDING)
+  reason     String?    @db.VarChar(300)
+  employee   Employee   @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  @@index([employeeId])
+  @@index([status])
+  @@index([startDate])
+  @@map("leaves")
+}
+
+// Enums
+enum LeaveType {
+  VACATION
+  SICK
+  UNPAID
+  OTHER
+
+  @@map("leave_type")
+}
+
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+
+  @@map("leave_status")
+}
+
+// ============================================
+// MODELOS ESG (Environmental, Social, Governance)
+// ============================================
+
+// Organização (empresa cliente da plataforma)
+model Organization {
+  id               Int       @id @default(autoincrement())
+  name             String    @db.VarChar(200)
+  sector           String?   @db.VarChar(100) // Setor de mercado
+  size             OrgSize   @default(MEDIUM)
+  country          String    @default("BR") @db.VarChar(2)
+  website          String?   @db.VarChar(255)
+  description      String?   @db.Text
+  diagnostics      EsgDiagnostic[]
+  indicators       EsgIndicator[]
+  actions          EsgAction[]
+  committees       EsgCommittee[]
+  trainings        EsgTraining[]
+  regulations      RegulationAlert[]
+  reports          EsgReport[]
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@map("organizations")
+}
+
+// Diagnóstico ESG (mapeamento inicial)
+model EsgDiagnostic {
+  id             Int          @id @default(autoincrement())
+  organizationId Int
+  pillar         EsgPillar    // Environmental, Social, Governance
+  question       String       @db.Text
+  answer         String?      @db.Text
+  score          Int?         // 0-100
+  status         DiagnosticStatus @default(PENDING)
+  gaps           String?      @db.Text // Gaps identificados
+  recommendations String?     @db.Text // Recomendações
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([organizationId])
+  @@index([pillar])
+  @@map("esg_diagnostics")
+}
+
+// Indicadores ESG
+model EsgIndicator {
+  id             Int          @id @default(autoincrement())
+  organizationId Int
+  name           String       @db.VarChar(200)
+  pillar         EsgPillar
+  framework      Framework?   // SASB, GRI, ODS, etc
+  code           String?      @db.VarChar(50) // Código do framework
+  description    String?      @db.Text
+  unit           String?      @db.VarChar(50) // toneladas CO2, %, pessoas, etc
+  target         Decimal?     @db.Decimal(15, 2)
+  currentValue   Decimal?     @db.Decimal(15, 2)
+  frequency      Frequency    @default(MONTHLY)
+  priority       Priority     @default(MEDIUM)
+  responsible    String?      @db.VarChar(100)
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  measurements   IndicatorMeasurement[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([organizationId])
+  @@index([pillar])
+  @@index([framework])
+  @@map("esg_indicators")
+}
+
+// Medições de Indicadores
+model IndicatorMeasurement {
+  id          Int           @id @default(autoincrement())
+  indicatorId Int
+  value       Decimal       @db.Decimal(15, 2)
+  period      DateTime      @db.Date
+  notes       String?       @db.Text
+  indicator   EsgIndicator  @relation(fields: [indicatorId], references: [id], onDelete: Cascade)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([indicatorId])
+  @@index([period])
+  @@map("indicator_measurements")
+}
+
+// Ações e Projetos ESG
+model EsgAction {
+  id             Int          @id @default(autoincrement())
+  organizationId Int
+  title          String       @db.VarChar(200)
+  description    String?      @db.Text
+  pillar         EsgPillar
+  ods            String?      @db.VarChar(50) // ODS relacionado (ex: "ODS 7, 13")
+  status         ActionStatus @default(PLANNED)
+  priority       Priority     @default(MEDIUM)
+  startDate      DateTime?    @db.Date
+  endDate        DateTime?    @db.Date
+  budget         Decimal?     @db.Decimal(12, 2)
+  impact         String?      @db.Text // Descrição do impacto
+  responsible    String?      @db.VarChar(100)
+  department     String?      @db.VarChar(100)
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  tasks          ActionTask[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([organizationId])
+  @@index([pillar])
+  @@index([status])
+  @@map("esg_actions")
+}
+
+// Tarefas de Ações ESG
+model ActionTask {
+  id          Int          @id @default(autoincrement())
+  actionId    Int
+  title       String       @db.VarChar(200)
+  description String?      @db.Text
+  status      TaskStatus   @default(TODO)
+  dueDate     DateTime?    @db.Date
+  completed   Boolean      @default(false)
+  action      EsgAction    @relation(fields: [actionId], references: [id], onDelete: Cascade)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([actionId])
+  @@map("action_tasks")
+}
+
+// Comitês ESG
+model EsgCommittee {
+  id             Int          @id @default(autoincrement())
+  organizationId Int
+  name           String       @db.VarChar(200)
+  description    String?      @db.Text
+  departments    String       @db.Text // JSON array de departamentos
+  leader         String?      @db.VarChar(100)
+  members        String       @db.Text // JSON array de membros
+  meetingFreq    Frequency    @default(MONTHLY)
+  nextMeeting    DateTime?    @db.Date
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  meetings       CommitteeMeeting[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([organizationId])
+  @@map("esg_committees")
+}
+
+// Reuniões de Comitê
+model CommitteeMeeting {
+  id          Int          @id @default(autoincrement())
+  committeeId Int
+  date        DateTime     @db.Date
+  agenda      String?      @db.Text
+  minutes     String?      @db.Text // Ata da reunião
+  decisions   String?      @db.Text // Decisões tomadas
+  nextSteps   String?      @db.Text
+  committee   EsgCommittee @relation(fields: [committeeId], references: [id], onDelete: Cascade)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([committeeId])
+  @@map("committee_meetings")
+}
+
+// Treinamentos ESG
+model EsgTraining {
+  id             Int          @id @default(autoincrement())
+  organizationId Int
+  title          String       @db.VarChar(200)
+  description    String?      @db.Text
+  pillar         EsgPillar
+  type           TrainingType @default(WORKSHOP)
+  startDate      DateTime?    @db.Date
+  duration       Int?         // Duração em horas
+  instructor     String?      @db.VarChar(100)
+  capacity       Int?         // Capacidade máxima
+  enrolled       Int          @default(0)
+  status         TrainingStatus @default(SCHEDULED)
+  materials      String?      @db.Text // Links para materiais
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([organizationId])
+  @@index([pillar])
+  @@map("esg_trainings")
+}
+
+// Regulações e Alertas
+model RegulationAlert {
+  id             Int          @id @default(autoincrement())
+  organizationId Int
+  title          String       @db.VarChar(200)
+  description    String       @db.Text
+  type           RegType      @default(LAW)
+  region         String       @db.VarChar(50) // BR, EU, US, etc
+  effectiveDate  DateTime?    @db.Date
+  deadline       DateTime?    @db.Date
+  impact         Priority     @default(MEDIUM)
+  status         RegStatus    @default(PENDING)
+  sourceUrl      String?      @db.VarChar(500)
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([organizationId])
+  @@index([region])
+  @@map("regulation_alerts")
+}
+
+// Relatórios ESG
+model EsgReport {
+  id             Int          @id @default(autoincrement())
+  organizationId Int
+  title          String       @db.VarChar(200)
+  type           ReportType   @default(ANNUAL)
+  framework      Framework?   // SASB, GRI, etc
+  period         String       @db.VarChar(50) // "2024 Q1", "2023"
+  status         ReportStatus @default(DRAFT)
+  content        String?      @db.Text // JSON ou markdown
+  fileUrl        String?      @db.VarChar(500)
+  publishedAt    DateTime?
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([organizationId])
+  @@index([type])
+  @@map("esg_reports")
+}
+
+// ============================================
+// ENUMS ESG
+// ============================================
+
+enum OrgSize {
+  MICRO      // < 10 funcionários
+  SMALL      // 10-49
+  MEDIUM     // 50-249
+  LARGE      // 250+
+  ENTERPRISE // 1000+
+
+  @@map("org_size")
+}
+
+enum EsgPillar {
+  ENVIRONMENTAL  // Ambiental
+  SOCIAL        // Social
+  GOVERNANCE    // Governança
+  INTEGRATED    // Integrado
+
+  @@map("esg_pillar")
+}
+
+enum Framework {
+  SASB   // Sustainability Accounting Standards Board
+  GRI    // Global Reporting Initiative
+  ODS    // Objetivos de Desenvolvimento Sustentável
+  CDP    // Carbon Disclosure Project
+  TCFD   // Task Force on Climate-related Financial Disclosures
+  ISO    // ISO 14001, 26000, etc
+  UNGC   // UN Global Compact
+  CUSTOM // Framework customizado
+
+  @@map("framework")
+}
+
+enum DiagnosticStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  REVIEWED
+
+  @@map("diagnostic_status")
+}
+
+enum ActionStatus {
+  PLANNED
+  IN_PROGRESS
+  ON_HOLD
+  COMPLETED
+  CANCELLED
+
+  @@map("action_status")
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  BLOCKED
+  COMPLETED
+
+  @@map("task_status")
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+
+  @@map("priority")
+}
+
+enum Frequency {
+  DAILY
+  WEEKLY
+  MONTHLY
+  QUARTERLY
+  SEMIANNUAL
+  ANNUAL
+
+  @@map("frequency")
+}
+
+enum TrainingType {
+  WORKSHOP
+  ONLINE
+  SEMINAR
+  CONFERENCE
+  CERTIFICATION
+  AWARENESS
+
+  @@map("training_type")
+}
+
+enum TrainingStatus {
+  SCHEDULED
+  ONGOING
+  COMPLETED
+  CANCELLED
+
+  @@map("training_status")
+}
+
+enum RegType {
+  LAW           // Lei
+  REGULATION    // Regulamentação
+  STANDARD      // Norma
+  CERTIFICATION // Certificação
+  GUIDELINE     // Diretriz
+  BEST_PRACTICE // Boa Prática
+
+  @@map("reg_type")
+}
+
+enum RegStatus {
+  PENDING      // Pendente de análise
+  IN_ANALYSIS  // Em análise
+  IN_PROGRESS  // Em implementação
+  COMPLIANT    // Conforme
+  NON_COMPLIANT // Não conforme
+
+  @@map("reg_status")
+}
+
+enum ReportType {
+  MONTHLY
+  QUARTERLY
+  SEMIANNUAL
+  ANNUAL
+  SUSTAINABILITY // Relatório de Sustentabilidade
+  IMPACT         // Relatório de Impacto
+  CUSTOM
+
+  @@map("report_type")
+}
+
+enum ReportStatus {
+  DRAFT
+  REVIEW
+  APPROVED
+  PUBLISHED
+
+  @@map("report_status")
+}
